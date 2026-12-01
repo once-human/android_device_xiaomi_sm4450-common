@@ -2,3 +2,16 @@ hal_client_domain(hal_power_default, hal_graphics_composer)
 
 allow hal_power_default vendor_sysfs_touch:dir r_dir_perms;
 allow hal_power_default vendor_sysfs_touch:file rw_file_perms;
+
+# Nodes in powerhint.json: GPU levels and idle timer, DDR boost
+allow hal_power_default vendor_sysfs_kgsl:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_kgsl:{ file lnk_file } rw_file_perms;
+allow hal_power_default vendor_sysfs_devfreq:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_devfreq:file rw_file_perms;
+allow hal_power_default sysfs_devices_system_cpu:dir r_dir_perms;
+
+# ADPF hint sessions set uclamp on the session threads
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default { hal_graphics_composer_default surfaceflinger system_server }:process setsched;

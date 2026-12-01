@@ -18,3 +18,4 @@
 
 # Init scripts
 /vendor/bin/init\.sm4450\.zram\.sh                u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.sky\.perf\.sh                 u:object_r:vendor_qti_init_shell_exec:s0
