@@ -1,5 +1,4 @@
 gh_arm_drv.ko
-sched-walt.ko
 qcom_ipc_logging.ko
 zsmalloc.ko
 qcom-pdc.ko
@@ -121,7 +120,6 @@ qcom_va_minidump.ko
 qcom_logbuf_vendor_hooks.ko
 qcom_logbuf_boot_log.ko
 gic_intr_routing.ko
-hung_task_enh.ko
 memlat.ko
 bwmon.ko
 cpucp_log.ko
